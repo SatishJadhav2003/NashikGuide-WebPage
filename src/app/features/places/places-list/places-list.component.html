@@ -1,0 +1,58 @@
+<div class="bg-slate-50 min-h-screen py-12">
+  <div class="container-custom">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Explore Nashik</h1>
+      <p class="text-slate-600 max-w-2xl mx-auto">Discover the hidden gems and popular attractions of the Wine Capital of India.</p>
+    </div>
+
+    <!-- Filters & Search -->
+    <div class="bg-white p-6 rounded-xl shadow-sm mb-10">
+      <div class="flex flex-col md:flex-row gap-6 justify-between items-center">
+        <!-- Categories -->
+        <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+          <button 
+            *ngFor="let category of categories" 
+            (click)="onCategoryChange(category)"
+            [class.bg-primary]="selectedCategory === category"
+            [class.text-white]="selectedCategory === category"
+            [class.bg-slate-100]="selectedCategory !== category"
+            [class.text-slate-700]="selectedCategory !== category"
+            class="px-4 py-2 rounded-full text-sm font-medium transition-colors hover:bg-amber-100 hover:text-amber-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+          >
+            {{ category }}
+          </button>
+        </div>
+
+        <!-- Search -->
+        <div class="w-full md:w-auto relative">
+          <input 
+            type="text" 
+            [(ngModel)]="searchQuery" 
+            (input)="onSearch()"
+            placeholder="Search places..." 
+            class="w-full md:w-64 pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+          >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div *ngIf="filteredPlaces.length > 0; else noResults" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <app-place-card *ngFor="let place of filteredPlaces" [place]="place"></app-place-card>
+    </div>
+
+    <!-- No Results State -->
+    <ng-template #noResults>
+      <div class="text-center py-20">
+        <div class="text-6xl mb-4">🔍</div>
+        <h3 class="text-xl font-semibold text-slate-900 mb-2">No places found</h3>
+        <p class="text-slate-600">Try adjusting your search or filters to find what you're looking for.</p>
+        <button (click)="onCategoryChange('All'); searchQuery = ''" class="mt-6 btn btn-secondary">Clear Filters</button>
+      </div>
+    </ng-template>
+  </div>
+</div>

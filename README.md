@@ -1,27 +1,77 @@
-# NashikGuideWebPage
+# NashikGuide.com
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+A static promotional website for Nashik, the Wine Capital of India. Built with Angular 18 and Tailwind CSS.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Mobile-First Design**: Fully responsive layout optimized for all devices.
+- **Fast Performance**: Lazy-loaded modules and optimized assets.
+- **SEO Friendly**: Dynamic title and meta tags for better search engine visibility.
+- **Rich Content**: Detailed information about temples, vineyards, waterfalls, and forts.
+- **Contact Form**: Client-side validation with mailto fallback.
 
-## Code scaffolding
+## Tech Stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Framework**: Angular 18
+- **Styling**: Tailwind CSS
+- **Routing**: Angular Router (Lazy Loading)
+- **Icons**: SVG Icons / Emojis
 
-## Build
+## Setup & Development
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
 
-## Running unit tests
+2. **Start Development Server**:
+   ```bash
+   ng serve
+   ```
+   Navigate to `http://localhost:4200/`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+3. **Build for Production**:
+   ```bash
+   ng build --configuration production
+   ```
+   The build artifacts will be stored in the `dist/nashik-guide-web-page/browser` directory.
 
-## Running end-to-end tests
+## Deployment
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Hostinger / Shared Hosting
 
-## Further help
+1. Run `ng build --configuration production`.
+2. Zip the contents of `dist/nashik-guide-web-page/browser`.
+3. Upload the zip file to your `public_html` folder in Hostinger File Manager.
+4. Extract the zip file.
+5. **Important**: Since this is a Single Page Application (SPA), you need to redirect all requests to `index.html`. Create a `.htaccess` file in `public_html` with the following content:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+   ```apache
+   <IfModule mod_rewrite.c>
+     RewriteEngine On
+     RewriteBase /
+     RewriteRule ^index\.html$ - [L]
+     RewriteCond %{REQUEST_FILENAME} !-f
+     RewriteCond %{REQUEST_FILENAME} !-d
+     RewriteRule . /index.html [L]
+   </IfModule>
+   ```
+
+### Netlify
+
+1. Drag and drop the `dist/nashik-guide-web-page/browser` folder to Netlify Drop.
+2. OR connect your GitHub repository and set the build command to `ng build --configuration production` and publish directory to `dist/nashik-guide-web-page/browser`.
+3. Create a `_redirects` file in `src/` (and ensure it's copied to assets or root of dist) with:
+   ```
+   /* /index.html 200
+   ```
+
+## Customization
+
+- **Colors & Fonts**: Edit `tailwind.config.js`.
+- **Data**: Update `src/assets/data/places.json`.
+- **Images**: Replace images in `src/assets/images/`.
+
+## License
+
+MIT

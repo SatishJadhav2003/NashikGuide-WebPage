@@ -1,0 +1,48 @@
+<div class="bg-slate-50 min-h-screen py-12">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">NashikGuide Blog</h1>
+      <p class="text-slate-600 max-w-2xl mx-auto">Latest stories, travel tips, and updates from the Wine Capital.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div *ngFor="let post of posts" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
+        <div class="h-48 bg-slate-200 relative overflow-hidden">
+          <!-- Placeholder for blog image since we don't have real assets -->
+          <div class="absolute inset-0 flex items-center justify-center bg-slate-200 text-slate-400 text-4xl">
+            📝
+          </div>
+          <!-- <img [src]="post.image" [alt]="post.title" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"> -->
+          <div class="absolute top-4 left-4">
+            <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-wide">
+              {{ post.category }}
+            </span>
+          </div>
+        </div>
+        
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center text-slate-400 text-xs mb-3">
+            <span>{{ post.date }}</span>
+            <span class="mx-2">•</span>
+            <span>{{ post.author }}</span>
+          </div>
+          
+          <h3 class="text-xl font-bold text-slate-800 mb-3 hover:text-primary transition-colors cursor-pointer">
+            {{ post.title }}
+          </h3>
+          
+          <p class="text-slate-600 text-sm mb-4 flex-grow">
+            {{ post.excerpt }}
+          </p>
+          
+          <a href="#" class="text-primary font-medium text-sm hover:underline mt-auto inline-flex items-center">
+            Read More 
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

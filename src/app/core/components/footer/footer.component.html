@@ -1,0 +1,58 @@
+<footer class="bg-slate-900 text-slate-300 py-12 mt-auto">
+  <div class="container-custom grid grid-cols-1 md:grid-cols-4 gap-8">
+    <!-- Brand -->
+    <div class="col-span-1 md:col-span-1">
+      <a routerLink="/" class="text-2xl font-bold text-white flex items-center gap-2 mb-4">
+        <span class="text-3xl">📍</span> NashikGuide
+      </a>
+      <p class="text-sm text-slate-400">
+        Discover the beauty, history, and culture of Nashik. Your ultimate guide to the Wine Capital of India.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a routerLink="/" class="hover:text-primary transition-colors">Home</a></li>
+        <li><a routerLink="/places" class="hover:text-primary transition-colors">Explore Places</a></li>
+        <li><a routerLink="/blog" class="hover:text-primary transition-colors">Blog</a></li>
+        <li><a routerLink="/about" class="hover:text-primary transition-colors">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Categories -->
+    <div>
+      <h3 class="text-white font-semibold mb-4">Categories</h3>
+      <ul class="space-y-2">
+        <li><a routerLink="/places" [queryParams]="{category: 'temples'}" class="hover:text-primary transition-colors">Temples</a></li>
+        <li><a routerLink="/places" [queryParams]="{category: 'vineyards'}" class="hover:text-primary transition-colors">Vineyards</a></li>
+        <li><a routerLink="/places" [queryParams]="{category: 'waterfalls'}" class="hover:text-primary transition-colors">Waterfalls</a></li>
+        <li><a routerLink="/places" [queryParams]="{category: 'forts'}" class="hover:text-primary transition-colors">Forts</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h3 class="text-white font-semibold mb-4">Contact</h3>
+      <ul class="space-y-2 text-sm">
+        <li class="flex items-start gap-2">
+          <span class="mt-1">📧</span>
+          <a href="mailto:hello&#64;nashikguide.com" class="hover:text-primary transition-colors">hello&#64;nashikguide.com</a>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="mt-1">📱</span>
+          <span>+91 98765 43210</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="mt-1">📍</span>
+          <span>Nashik, Maharashtra, India</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container-custom mt-12 pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+    <p>&copy; {{ currentYear }} NashikGuide.com. All rights reserved.</p>
+  </div>
+</footer>
